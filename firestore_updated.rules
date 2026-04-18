@@ -1,0 +1,57 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // USERS COLLECTION
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow update, delete: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // DRIVERS COLLECTION
+    match /drivers/{driverId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null;
+    }
+    
+    // MARKETS COLLECTION
+    match /markets/{marketId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null;
+    }
+    
+    // PRODUCTS COLLECTION
+    match /products/{productId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null;
+    }
+    
+    // ORDERS COLLECTION (طلبات التوصيل)
+    match /orders/{orderId} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // RIDE REQUESTS COLLECTION (طلبات نقل الأشخاص)
+    match /ride_requests/{rideId} {
+      allow read, write: if request.auth != null;
+    }
+    
+    // WALLETS COLLECTION
+    match /wallets/{walletId} {
+      allow read, write: if request.auth != null && request.auth.uid == walletId;
+      
+      match /transactions/{transactionId} {
+        allow read, write: if request.auth != null && request.auth.uid == walletId;
+      }
+    }
+    
+    // NOTIFICATIONS COLLECTION
+    match /notifications/{notificationId} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

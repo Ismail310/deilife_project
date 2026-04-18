@@ -1,0 +1,42 @@
+===========================================
+افتح: lib/screens/market/products/add_edit_product_screen.dart
+===========================================
+
+❌ خطأ 1 - السطر 61:
+BEFORE:
+  text: widget.product?.discount.toString() ?? '0',
+
+AFTER:
+  text: widget.product?.discountPercentage.toString() ?? '0',
+
+---
+
+❌ خطأ 2 - السطر 71:
+BEFORE:
+  _existingImageUrl = widget.product!.imageURL;
+
+AFTER:
+  _existingImageUrl = widget.product!.images.isNotEmpty ? widget.product!.images.first : null;
+
+---
+
+❌ خطأ 3 - السطر 126:
+BEFORE:
+  _finalPrice = ProductModel.calculateFinalPrice(price, discount);
+
+AFTER:
+  _finalPrice = price - (price * discount / 100);
+
+---
+
+❌ خطأ 4 - السطر 177:
+BEFORE:
+  discount: double.parse(_discountController.text),
+
+AFTER:
+  discountPercentage: int.parse(_discountController.text),
+
+---
+
+احفظ الملف!
+===========================================

@@ -1,0 +1,78 @@
+// Add these methods to _CheckoutScreenState class
+
+  Future<void> _validateCoupon() async {
+    final cart = Provider.of<CartProvider>(context, listen: false);
+    final code = _couponController.text.trim();
+
+    if (code.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please enter a coupon code')),
+      );
+      return;
+    }
+
+    setState(() => _isValidatingCoupon = true);
+
+    try {
+      final user = FirebaseAuth.instance.currentUser;
+      final result = await _couponService.validateCoupon(
+        code: code,
+        orderAmount: cart.subtotal + 5.0, // Include delivery fee
+        marketId: cart.marketId,
+        customerId: user?.uid,
+      );
+
+      if (mounted) {
+        if (result['valid'] == true) {
+          setState(() {
+            _appliedCoupon = result['coupon'];
+            _discount = result['discount'];
+            _isValidatingCoupon = false;
+          });
+
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(result['message']),
+              backgroundColor: Colors.green,
+            ),
+          );
+        } else {
+          setState(() => _isValidatingCoupon = false);
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(result['message']),
+              backgroundColor: Colors.red,
+            ),
+          );
+        }
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => _isValidatingCoupon = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error: $e')),
+        );
+      }
+    }
+  }
+
+  void _removeCoupon() {
+    setState(() {
+      _appliedCoupon = null;
+      _discount = 0.0;
+      _couponController.clear();
+    });
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Coupon removed'),
+        duration: Duration(seconds: 1),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _couponController.dispose();
+    super.dispose();
+  }

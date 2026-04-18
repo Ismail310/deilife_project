@@ -1,0 +1,42 @@
+===========================================
+افتح هذا الملف: lib/screens/market/tabs/market_products_tab.dart
+===========================================
+
+ابحث عن السطر 131 تقريباً حيث توجد:
+  Future<void> _toggleAvailability(ProductModel product) async {
+
+احذف الدالة بالكامل (من السطر 131 حتى السطر 158 تقريباً)
+
+والصق هذا الكود مكانها:
+
+  Future<void> _toggleAvailability(ProductModel product) async {
+    try {
+      final updated = product.copyWith(
+        isAvailable: !product.isAvailable,
+        updatedAt: DateTime.now(),
+      );
+
+      await _marketService.updateProduct(updated);
+
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            updated.isAvailable ? 'المنتج متوفر الآن' : 'المنتج غير متوفر الآن',
+          ),
+          backgroundColor: AppColors.success,
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('فشل التحديث: $e'),
+          backgroundColor: AppColors.error,
+        ),
+      );
+    }
+  }
+
+احفظ الملف!
+===========================================

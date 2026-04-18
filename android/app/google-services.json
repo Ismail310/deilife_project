@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "186358642365",
+    "project_id": "deliefe-ca0c8",
+    "storage_bucket": "deliefe-ca0c8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:186358642365:android:0ef73fedcc1335de7769d4",
+        "android_client_info": {
+          "package_name": "com.example.feleife_app_project"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBpv6HlopnBucZOybnntrp0bERrRk8DMvI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

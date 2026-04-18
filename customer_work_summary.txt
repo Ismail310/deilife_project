@@ -1,0 +1,69 @@
+# Deileife App - Customer Module Implementation Summary
+
+This document outlines the features and technical components implemented for the Customer side of the application.
+
+## 1. Market Discovery & Profile
+**Screen:** `MarketDetailsScreen`
+- **Market Information:** Displays market cover image, logo, name, rating, delivery time, and minimum order amount.
+- **Tabbed Interface:** Organized into "Menu", "Reviews", and "Info" tabs.
+- **Product Listing:** 
+  - Displays products in a grid layout within the "Menu" tab.
+  - Includes category filtering (e.g., "All", "Burgers", "Drinks") to easily find items.
+- **Data Source:** Fetches real-time data from Firebase Firestore (`markets` and `products` collections).
+
+## 2. Product Browsing & Details
+**Screen:** `ProductDetailsScreen`
+- **Detailed View:** Shows high-quality product image, name, description, and price (including discount logic).
+- **Interaction:**
+  - **Quantity Selector:** Users can increase or decrease the quantity before adding to cart.
+  - **Add to Cart:** Adds the selected item and quantity to the global shopping cart.
+  - **Notes:** Optional text field for special instructions (e.g., "No onions").
+
+## 3. Shopping Cart System
+**Screen:** `CustomerCartScreen`
+- **Cart Management:**
+  - View all added items with their quantities and prices.
+  - Adjust quantities directly in the cart.
+  - Remove individual items or clear the entire cart.
+- **Conflict Resolution:** Logic to prevent adding items from different markets simultaneously (prompts user to clear cart if switching markets).
+- **Cost Breakdown:** Automatically calculates Subtotal, Delivery Fee, and Total Amount.
+- **State Management:** Powered by `CartProvider` to ensure cart data persists across screens.
+
+## 4. Address Management
+**Screens:** `AddressListScreen`, `AddAddressScreen`
+- **My Addresses:** Lists all saved delivery addresses for the user.
+- **Add New Address:** Form to capture detailed address info:
+  - Label (Home, Work)
+  - Full Address, Building, Floor, Apartment
+  - Phone Number
+  - Delivery Instructions
+  - "Set as Default" option.
+- **Storage:** Saves addresses securely to the user's profile in Firestore (`users/{uid}/addresses`).
+
+## 5. Checkout & Order Placement
+**Screen:** `CheckoutScreen`
+- **Order Review:** Final summary of items and costs.
+- **Delivery Address:**
+  - Automatically loads the default address.
+  - Allows switching to a different saved address.
+- **Payment Method:** Options for "Cash on Delivery" and "PayPal".
+- **Place Order:**
+  - Validates that an address is selected.
+  - Creates a comprehensive `Order` record in Firestore (`orders` collection).
+  - Clears the shopping cart upon success.
+- **Success Feedback:** Navigates to `OrderSuccessScreen` to confirm the order was placed.
+
+## 6. Technical Implementation Details
+- **Data Models:** Created robust Dart models for type safety:
+  - `MarketModel`, `ProductModel`
+  - `CartItemModel`
+  - `AddressModel`
+  - `OrderModel`
+- **State Management:** Used `Provider` package (`CartProvider`) for efficient state handling.
+- **Localization:** All screens are fully localized (English & Arabic) using `AppLocalizations`.
+- **Bug Fixes:** Resolved build issues, syntax errors, and critical startup crashes in `main.dart`.
+
+## Next Steps (Recommended)
+- **Order Tracking:** Implement a screen to track the status of active orders (Pending -> Preparing -> Delivering).
+- **Payment Integration:** Connect actual Payment Gateways (Stripe/PayPal) instead of just UI selection.
+- **Driver Assignment:** Logic to assign orders to drivers.

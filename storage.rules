@@ -1,0 +1,63 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // ========================================
+    // USERS PROFILE PICTURES
+    // ========================================
+    match /users/{userId}/profile/{allPaths=**} {
+      // Allow read to all authenticated users
+      allow read: if request.auth != null;
+      
+      // Allow write only to the owner
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // ========================================
+    // MARKETS (LOGO & COVER)
+    // ========================================
+    match /markets/{marketId}/logo/{allPaths=**} {
+      // Anyone can read market logos
+      allow read: if true;
+      
+      // Only authenticated users can upload
+      allow write: if request.auth != null;
+    }
+    
+    match /markets/{marketId}/cover/{allPaths=**} {
+      // Anyone can read market covers
+      allow read: if true;
+      
+      // Only authenticated users can upload
+      allow write: if request.auth != null;
+    }
+    
+    match /markets/{marketId}/products/{productId}/{allPaths=**} {
+      // Anyone can read product images
+      allow read: if true;
+      
+      // Only authenticated users can upload
+      allow write: if request.auth != null;
+    }
+    
+    // ========================================
+    // DRIVERS (DOCUMENTS)
+    // ========================================
+    match /drivers/{driverId}/license/{side}/{allPaths=**} {
+      // Only authenticated users can read driver documents
+      allow read: if request.auth != null;
+      
+      // Only authenticated users can upload
+      allow write: if request.auth != null;
+    }
+    
+    match /drivers/{driverId}/car/{allPaths=**} {
+      // Only authenticated users can read car photos
+      allow read: if request.auth != null;
+      
+      // Only authenticated users can upload
+      allow write: if request.auth != null;
+    }
+  }
+}

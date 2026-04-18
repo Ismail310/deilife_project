@@ -1,0 +1,278 @@
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📦 بيانات جاهزة للنسخ واللصق في Firestore
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ مهم: عند إنشاء الطلب في Firestore Console، استخدم الأنواع الصحيحة!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🛍️ طلب توصيل 1 (Order 1)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Collection: orders
+Document ID: order_test_001
+
+الحقول (Add field لكل واحد):
+
+orderId
+  Type: string
+  Value: order_test_001
+
+status
+  Type: string
+  Value: pending
+  ⚠️ تأكد: حرف صغير بالضبط!
+
+driverId
+  Type: null
+  ⚠️ اختر "null" من القائمة، لا تكتب شيء!
+
+customerId
+  Type: string
+  Value: customer_123
+
+marketId
+  Type: string
+  Value: market_001
+
+items
+  Type: array
+  [Add item]
+    Type: map
+    Fields inside map:
+      productId
+        Type: string
+        Value: prod1
+      
+      name
+        Type: string
+        Value: برجر دجاج
+      
+      quantity
+        Type: number
+        Value: 2
+      
+      price
+        Type: number
+        Value: 25
+
+subtotal
+  Type: number
+  Value: 60
+
+deliveryFee
+  Type: number
+  Value: 15
+
+total
+  Type: number
+  Value: 75
+
+pickupAddress
+  Type: string
+  Value: مطعم البيك - شارع العليا، الرياض
+
+deliveryAddress
+  Type: string
+  Value: برج الفيصلية - شارع الملك فهد، الرياض
+
+customerNotes
+  Type: string
+  Value: من فضلك اتصل عند الوصول
+
+paymentMethod
+  Type: string
+  Value: cash
+
+paymentStatus
+  Type: string
+  Value: pending
+
+createdAt
+  Type: timestamp
+  ⚠️ اضغط "Now" لإضافة الوقت الحالي!
+
+acceptedAt
+  Type: null
+
+deliveredAt
+  Type: null
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🛍️ طلب توصيل 2 (Order 2)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Collection: orders
+Document ID: order_test_002
+
+orderId: order_test_002
+status: pending
+driverId: null
+customerId: customer_456
+marketId: market_002
+
+items (array):
+  [0] (map):
+    productId: prod3
+    name: بيتزا مارغريتا
+    quantity: 1
+    price: 45
+  [1] (map):
+    productId: prod4
+    name: كولا
+    quantity: 2
+    price: 5
+
+subtotal: 55
+deliveryFee: 12
+total: 67
+
+pickupAddress: بيتزا هت - حي الملقا، الرياض
+deliveryAddress: شارع التخصصي، الرياض
+
+customerNotes: null
+
+paymentMethod: cash
+paymentStatus: pending
+
+createdAt: [timestamp - Now]
+acceptedAt: null
+deliveredAt: null
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🚗 طلب نقل 1 (Ride Request 1)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Collection: ride_requests
+Document ID: ride_test_001
+
+rideId
+  Type: string
+  Value: ride_test_001
+
+status
+  Type: string
+  Value: pending
+
+driverId
+  Type: null
+
+customerId
+  Type: string
+  Value: customer_789
+
+pickupAddress
+  Type: string
+  Value: مطار الملك خالد الدولي، الرياض
+
+destinationAddress
+  Type: string
+  Value: برج المملكة، الرياض
+
+estimatedPrice
+  Type: number
+  Value: 45
+
+finalPrice
+  Type: null
+
+distance
+  Type: number
+  Value: 15.5
+
+estimatedDuration
+  Type: number
+  Value: 25
+
+paymentMethod
+  Type: string
+  Value: cash
+
+paymentStatus
+  Type: string
+  Value: pending
+
+customerNotes
+  Type: string
+  Value: أمتعة كبيرة
+
+createdAt
+  Type: timestamp
+  [Now]
+
+acceptedAt
+  Type: null
+
+startedAt
+  Type: null
+
+completedAt
+  Type: null
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🚗 طلب نقل 2 (Ride Request 2)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Collection: ride_requests
+Document ID: ride_test_002
+
+rideId: ride_test_002
+status: pending
+driverId: null
+customerId: customer_101
+
+pickupAddress: جامعة الملك سعود، الرياض
+destinationAddress: حي الياسمين، الرياض
+
+estimatedPrice: 22
+finalPrice: null
+distance: 8.2
+estimatedDuration: 15
+
+paymentMethod: wallet
+paymentStatus: pending
+
+customerNotes: null
+
+createdAt: [timestamp - Now]
+acceptedAt: null
+startedAt: null
+completedAt: null
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Checklist قبل الحفظ:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☑ status = "pending" (حرف صغير، ليس Pending)
+☑ driverId = null (اختر null، لا تكتب "null")
+☑ createdAt = timestamp (اختر timestamp واضغط Now)
+☑ الأرقام = number (ليس string)
+☑ items = array of maps
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️ ملاحظات مهمة جداً:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. عند اختيار Type:
+   - string → للنصوص
+   - number → للأرقام
+   - null → للقيم الفارغة
+   - timestamp → للتاريخ والوقت
+   - array → للمصفوفات
+   - map → للكائنات
+
+2. driverId يجب أن يكون null:
+   ✅ اختر "null" من القائمة
+   ❌ لا تكتب "null" كـ string
+   ❌ لا تتركه فارغاً
+
+3. status يجب أن يكون "pending":
+   ✅ حرف صغير: pending
+   ❌ ليس: Pending
+   ❌ ليس: PENDING
+
+4. createdAt يجب أن يكون timestamp:
+   ✅ اختر timestamp واضغط "Now"
+   ❌ ليس string
+   ❌ ليس number
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

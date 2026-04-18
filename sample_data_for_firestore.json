@@ -1,0 +1,141 @@
+{
+  "orders": {
+    "order_test_001": {
+      "orderId": "order_test_001",
+      "customerId": "customer_123",
+      "driverId": null,
+      "marketId": "market_001",
+      "status": "pending",
+      "items": [
+        {
+          "productId": "prod1",
+          "name": "برجر دجاج",
+          "quantity": 2,
+          "price": 25.00
+        },
+        {
+          "productId": "prod2",
+          "name": "بطاطس مقلية",
+          "quantity": 1,
+          "price": 10.00
+        }
+      ],
+      "subtotal": 60.00,
+      "deliveryFee": 15.00,
+      "total": 75.00,
+      "pickupAddress": "مطعم البيك - شارع العليا، الرياض",
+      "deliveryAddress": "برج الفيصلية - شارع الملك فهد، الرياض",
+      "customerNotes": "من فضلك اتصل عند الوصول",
+      "paymentMethod": "cash",
+      "paymentStatus": "pending"
+    },
+    "order_test_002": {
+      "orderId": "order_test_002",
+      "customerId": "customer_456",
+      "driverId": null,
+      "marketId": "market_002",
+      "status": "pending",
+      "items": [
+        {
+          "productId": "prod3",
+          "name": "بيتزا مارغريتا",
+          "quantity": 1,
+          "price": 45.00
+        },
+        {
+          "productId": "prod4",
+          "name": "كولا",
+          "quantity": 2,
+          "price": 5.00
+        }
+      ],
+      "subtotal": 55.00,
+      "deliveryFee": 12.00,
+      "total": 67.00,
+      "pickupAddress": "بيتزا هت - حي الملقا، الرياض",
+      "deliveryAddress": "شارع التخصصي، الرياض",
+      "customerNotes": null,
+      "paymentMethod": "cash",
+      "paymentStatus": "pending"
+    },
+    "order_test_003": {
+      "orderId": "order_test_003",
+      "customerId": "customer_789",
+      "driverId": null,
+      "marketId": "market_003",
+      "status": "pending",
+      "items": [
+        {
+          "productId": "prod5",
+          "name": "شاورما لحم",
+          "quantity": 3,
+          "price": 18.00
+        },
+        {
+          "productId": "prod6",
+          "name": "سلطة فتوش",
+          "quantity": 1,
+          "price": 12.00
+        }
+      ],
+      "subtotal": 66.00,
+      "deliveryFee": 18.00,
+      "total": 84.00,
+      "pickupAddress": "مطعم الريم - حي العليا، الرياض",
+      "deliveryAddress": "حي النخيل، الرياض",
+      "customerNotes": "بدون ثوم من فضلك",
+      "paymentMethod": "cash",
+      "paymentStatus": "pending"
+    }
+  },
+  "ride_requests": {
+    "ride_test_001": {
+      "rideId": "ride_test_001",
+      "customerId": "customer_111",
+      "driverId": null,
+      "status": "pending",
+      "pickupAddress": "مطار الملك خالد الدولي، الرياض",
+      "destinationAddress": "برج المملكة، الرياض",
+      "estimatedPrice": 45.00,
+      "finalPrice": null,
+      "distance": 15.5,
+      "estimatedDuration": 25,
+      "paymentMethod": "cash",
+      "paymentStatus": "pending",
+      "customerNotes": "أمتعة كبيرة"
+    },
+    "ride_test_002": {
+      "rideId": "ride_test_002",
+      "customerId": "customer_222",
+      "driverId": null,
+      "status": "pending",
+      "pickupAddress": "جامعة الملك سعود، الرياض",
+      "destinationAddress": "حي الياسمين، الرياض",
+      "estimatedPrice": 22.00,
+      "finalPrice": null,
+      "distance": 8.2,
+      "estimatedDuration": 15,
+      "paymentMethod": "wallet",
+      "paymentStatus": "pending",
+      "customerNotes": null
+    }
+  },
+  "wallet_sample": {
+    "REPLACE_WITH_DRIVER_UID": {
+      "uid": "REPLACE_WITH_DRIVER_UID",
+      "balance": 0,
+      "currency": "SAR"
+    }
+  },
+  "INSTRUCTIONS": {
+    "NOTE_1": "لإضافة GeoPoint في Firestore Console:",
+    "pickupLocation_example": "اختر نوع 'geopoint' ثم أدخل latitude و longitude",
+    "example_riyadh": {
+      "latitude": 24.7136,
+      "longitude": 46.6753
+    },
+    "NOTE_2": "يجب إضافة timestamps يدوياً في Firestore:",
+    "createdAt": "اختر نوع 'timestamp' واضغط 'Now'",
+    "NOTE_3": "استبدل REPLACE_WITH_DRIVER_UID بالـ uid الفعلي للسائق"
+  }
+}
